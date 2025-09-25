@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Inovação Intelbras</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Cores personalizadas baseadas no pedido */
+        :root {
+            --verde-escuro: #006400;
+            --verde-claro: #90EE90;
+            --cinza-abas: #D3D3D3;
+            --cinza-fundo: #F5F5F5;
+        }
+        
+        /* Animações suaves para transições */
+        .tab-transition {
+            transition: all 0.3s ease;
+        }
+        
+        /* Estilização da barra de rolagem */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--verde-claro);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--verde-escuro);
+        }
+    </style>
+</head>
+<body class="bg-white font-sans">
+    <!-- Header/Navegação -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <img src="https://placeholder-image-service.onrender.com/image/150x50?prompt=Logo Intelbras em verde escuro&id=logo-intelbras-001&customer_id=cus_T7HjBuJDFG4bgC" alt="Logo Intelbras" class="h-8">
+                </div>
+                
+                <!-- Navegação principal -->
+                <nav class="hidden md:flex space-x-1">
+                    <button class="px-4 py-2 rounded-t-md bg-[var(--cinza-abas)] text-gray-700 font-medium tab-transition hover:bg-[var(--verde-claro)]" onclick="changeTab('inicio')">
+                        Início
+                    </button>
+                    <button class="px-4 py-2 rounded-t-md bg-[var(--cinza-abas)] text-gray-700 font-medium tab-transition hover:bg-[var(--verde-claro)]" onclick="changeTab('minhas-ideias')">
+                        Minhas Ideias
+                    </button>
+                    <button class="px-4 py-2 rounded-t-md bg-[var(--cinza-abas)] text-gray-700 font-medium tab-transition hover:bg-[var(--verde-claro)]" onclick="changeTab('andamento')">
+                        Em Andamento
+                    </button>
+                    <button class="px-4 py-2 rounded-t-md bg-[var(--cinza-abas)] text-gray-700 font-medium tab-transition hover:bg-[var(--verde-claro)]" onclick="changeTab('concluidas')">
+                        Concluídas
+                    </button>
+                    <button class="px-4 py-2 rounded-t-md bg-[var(--cinza-abas)] text-gray-700 font-medium tab-transition hover:bg-[var(--verde-claro)]" onclick="changeTab('diario')">
+                        Meu Diário
+                    </button>
+                    <button class="px-4 py-2 rounded-t-md bg-[var(--cinza-abas)] text-gray-700 font-medium tab-transition hover:bg-[var(--verde-claro)]" onclick="changeTab('ranking')">
+                        Ranking
+                    </button>
+                </nav>
+                
+                <!-- Perfil e notificações -->
+                <div class="flex items-center">
+                    <button class="p-2 rounded-full hover:bg-gray-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                        </svg>
+                    </button>
+                    <div class="ml-4 relative">
+                        <button class="flex items-center text-sm rounded-full focus:outline-none" id="user-menu-button">
+                            <img class="h-8 w-8 rounded-full" src="https://placeholder-image-service.onrender.com/image/80x80?prompt=Retrato jovem aprendiz&id=user-jo2345&customer_id=cus_T7HjBuJDFG4bgC" alt="Foto do perfil de João Oliveira">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Coluna da Esquerda - Perfil -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <div class="flex flex-col items-center">
+                        <img class="h-24 w-24 rounded-full mb-4" src="https://placeholder-image-service.onrender.com/image/96x96?prompt=Retrato jovem aprendiz sorrindo&id=user-profile-jo2345&customer_id=cus_T7HjBuJDFG4bgC" alt="Foto de perfil de João Oliveira">
+                        <h2 class="text-xl font-bold text-[var(--verde-escuro)]">João Oliveira</h2>
+                        <p class="text-gray-600">Jovem Aprendiz</p>
+                        <p class="text-gray-500 text-sm">jo2345@intelbras.com.br</p>
+                        
+                        <div class="w-full mt-4 border-t pt-4">
+                            <h3 class="font-medium text-[var(--verde-escuro)]">Informações</h3>
+                            <ul class="mt-2 space-y-2">
+                                <li class="flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[var(--verde-escuro)] mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                    </svg>
+                                    <span>Setor: TI - Desenvolvimento</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[var(--verde-escuro)] mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                    </svg>
+                                    <span>Segmento: Automação de Processos</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[var(--verde-escuro)] mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                    <span>Entrada: Jan/2023</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="w-full mt-4 border-t pt-4">
+                            <h3 class="font-medium text-[var(--verde-escuro)]">Meus Selos</h3>
+                            <div class="grid grid-cols-3 gap-2 mt-2">
+                                <div class="flex flex-col items-center">
+                                    <img src="https://placeholder-image-service.onrender.com/image/60x60?prompt=Selo verde de 20 pontos com símbolo de lâmpada&id=selo-20&customer_id=cus_T7HjBuJDFG4bgC" alt="Selo de 20 pontos - Iniciante Inovador" class="h-12 w-12">
+                                    <span class="text-xs text-center mt-1">Iniciante Inovador</span>
+                                </div>
+                                <div class="flex flex-col items-center opacity-40">
+                                    <img src="https://placeholder-image-service.onrender.com/image/60x60?prompt=Selo verde de 35 pontos com símbolo de troféu&id=selo-35&customer_id=cus_T7HjBuJDFG4bgC" alt="Selo de 35 pontos - Aprendiz Destaque" class="h-12 w-12">
+                                    <span class="text-xs text-center mt-1">Aprendiz Destaque</span>
+                                </div>
+                                <div class="flex flex-col items-center opacity-40">
+                                    <img src="https://placeholder-image-service.onrender.com/image/60x60?prompt=Selo verde de 50 pontos com símbolo de estrela&id=selo-50&customer_id=cus_T7HjBuJDFG4bgC" alt="Selo de 50 pontos - Mestre das Ideias" class="h-12 w-12">
+                                    <span class="text-xs text-center mt-1">Mestre das Ideias</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Perfil de Colaborador -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex flex-col items-center">
+                        <img class="h-24 w-24 rounded-full mb-4" src="https://placeholder-image-service.onrender.com/image/96x96?prompt=Retrato profissional mulher colaboradora&id=user-ma8705&customer_id=cus_T7HjBuJDFG4bgC" alt="Foto de perfil de Maria Andrade">
+                        <h2 class="text-xl font-bold text-[var(--verde-escuro)]">Maria Andrade</h2>
+                        <p class="text-gray-600">Gerente de Projetos</p>
+                        <p class="text-gray-500 text-sm">ma8705@intelbras.com.br</p>
+                        
+                        <div class="w-full mt-4 border-t pt-4">
+                            <h3 class="font-medium text-[var(--verde-escuro)]">Informações</h3>
+                            <ul class="mt-2 space-y-2">
+                                <li class="flex items-start">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[var(--verde-escuro)] mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                    </svg>
+                                    <span>Setor: Recursos Humanos<br>Segmento: Desenvolvimento de Talentos</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[var(--verde-escuro)] mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span>Tempo na Intelbras: 5 anos</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[var(--verde-escuro)] mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    </svg>
+                                    <span>Mentoria: 10 aprendizes</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="w-full mt-4 border-t pt-4">
+                            <h3 class="font-medium text-[var(--verde-escuro)]">Contato</h3>
+                            <div class="mt-2 flex flex-col space-y-2">
+                                <button class="flex items-center text-[var(--verde-escuro)] hover:text-[var(--verde-escuro)]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                    </svg>
+                                    +55 48 XXXX-XXXX
+                                </button>
+                                <button class="flex items-center text-[var(--verde-escuro)] hover:text-[var(--verde-escuro)]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                    ma8705@intelbras.com.br
+                                </button>
+                                <button class="flex items-center text-[var(--verde-escuro)] hover:text-[var(--verde-escuro)]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                                    </svg>
+                                    LinkedIn
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Central - Feed -->
+            <div class="lg:col-span-2">
+                <!-- Publicação de Ideia -->
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <div class="flex items-center mb-4">
+                        <img class="h-10 w-10 rounded-full mr-3" src="https://placeholder-image-service.onrender.com/image/80x80?prompt=Retrato jovem aprendiz&id=user-jo2345-post&customer_id=cus_T7HjBuJDFG4bgC" alt="Foto do perfil de João Oliveira">
+                        <div>
+                            <h3 class="font-medium">João Oliveira</h3>
+                            <p class="text-xs text-gray-500">Jovem Aprendiz - TI</p>
+                        </div>
+                    </div>
+                    
+                    <textarea class="w-full border border-gray-300 rounded-lg p-4 mb-4 focus:outline-none focus:ring-2 focus:ring-[var(--verde-claro)]" placeholder="Compartilhe suas ideias, soluções, aprendizados ou dinâmicas..." rows="4"></textarea>
+                    
+                    <div class="flex justify-between items-center">
+                        <div class="flex space-x-2">
+                            <button class="p-2 text-gray-500 hover:text-[var(--verde-escuro)] rounded-full hover:bg-gray-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </button>
+                            <button class="p-2 text-gray-500 hover:text-[var(--verde-escuro)] rounded-full hover:bg-gray-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                            </button>
+                            <button class="flex items-center p-2 text-gray-500 hover:text-[var(--verde-escuro)] rounded-full hover:bg-gray-100" onclick="toggleAccessibility()">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+                                    </svg>
+                                <span class="ml-1 text-xs">Acessibilidade</span>
+                            </button>
+                        </div>
+                        <button class="bg-[var(--verde-escuro)] text-white px-4 py-2 rounded-lg hover:bg-[var(--verde-escuro)] transition-colors">
+                            Publicar
+                        </button>
+                    </div>
+
+                    <!-- Opções de acessibilidade (inicialmente ocultas) -->
+                    <div id="accessibility-options" class="mt-4 hidden border-t pt-4">
+                        <div class="flex space-x-4">
+                            <button class="flex items-center text-sm text-gray-600 hover:text-[var(--verde-escuro)]">
+                                <span class="text-lg mr-1">🧏</span> Libras
+                            </button>
+                            <button class="flex items-center text-sm text-gray-600 hover:text-[var(--verde-escuro)]">
+                                <span class="text-lg mr-1">👁️</span> Descrição de Imagem
+                            </button>
+                            <button class="flex items-center text-sm text-gray-600 hover:text-[var(--verde-escuro)]">
+                                <span class="text-lg mr-1">🔊</span> Áudio
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post de Exemplo -->
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <div class="flex items-center mb-4">
+                        <img class="h-10 w-10 rounded-full mr-3" src="https://placeholder-image-service.onrender.com/image/80x80?prompt=Retrato jovem aprendiz&id=user-jo2345-post2&customer_id=cus_T7HjBuJDFG4bgC" alt="Foto do perfil de João Oliveira">
+                        <div>
+                            <h3 class="font-medium">João Oliveira</h3>
+                            <p class="text-xs text-gray-500">Jovem Aprendiz - TI · Há 2 horas</p>
+                        </div>
+                    </div>
+                    
+                    <p class="mb-4">No setor de TI, criei uma automação em Python que reduz o tempo de relatórios em 30%. Aprendizado: Integração de APIs.</p>
+                    
+                    <div class="mb-4 rounded-lg overflow-hidden">
+                        <img src="https://placeholder-image-service.onrender.com/image/600x300?prompt=Código Python em editor com gráficos de automação&id=automacao-python&customer_id=cus_T7HjBuJDFG4bgC" alt="Código Python em editor mostrando script de automação com visualização de dados" class="w-full">
+                    </div>
+                    
+                    <div class="flex items-center text-gray-500 text-sm mb-4">
+                        <span>15 likes</span>
+                        <span class="mx-2">·</span>
+                        <span>3 comentários</span>
+                    </div>
+                    
+                    <div class="border-t border-b py-2 flex justify-between">
+                        <button class="flex items-center text-gray-500 hover:text-[var(--verde-escuro)] flex-1 justify-center py-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905a3.61 3.61 0 01-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                            </svg>
+                            Like
+                        </button>
+                        <button class="flex items-center text-gray-500 hover:text-[var(--verde-escuro)] flex-1 justify-center py-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+                            </svg>
+                            Comentar
+                        </button>
+                        <button class="flex items-center text-gray-500 hover:text-[var(--verde-escuro)] flex-1 justify-center py-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                            </svg>
+                            Compartilhar
+                        </button>
+                    </div>
+                    
+                    <!-- Comentários -->
+                    <div class="mt-4 space-y-4">
+                        <div class="flex">
+                            <img class="h-8 w-8 rounded-full mr-3" src="https://placeholder-image-service.onrender.com/image/80x80?prompt=Retrato profissional mulher colaboradora&id=user-ma8705-comment&customer_id=cus_T7HjBuJDFG4bgC" alt="Foto de perfil de Maria Andrade">
+                            <div class="bg-gray-100 rounded-lg p-3 flex-1">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-medium">Maria Andrade</h4>
+                                        <p class="text-xs text-gray-500">Gerente de Projetos · Há 1 hora</p>
+                                    </div>
+                                    <button class="text-gray-400 hover:text-red-500">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <p class="mt-1">Ótima ideia, João! Isso ajudou na eficiência do time. Vamos discutir mais no Teams?</p>
+                                <div class="mt-2 flex items-center">
+                                    <button class="text-xs text-[var(--verde-escuro)] hover:underline flex items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905a3.61 3.61 0 01-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                                        </svg>
+                                        Responder
+                                    </button>
+                                    <button class="ml-4 text-xs bg-[var(--verde-escuro)] text-white px-2 py-1 rounded flex items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                        </svg>
+                                        Chamar no Teams
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="w-8 mr-3"></div>
+                            <div class="flex-1">
+                                <textarea class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--verde-claro)]" placeholder="Escreva um comentário..." rows="1"></textarea>
+                                <div class="mt-2 flex justify-end">
+                                    <button class="bg-[var(--verde-escuro)] text-white px-3 py-1 rounded text-sm">
+                                        Comentar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sistema de Selos -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-bold text-[var(--verde-escuro)] mb-4">Sistema de Selos</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="border border-[var(--verde-claro)] rounded-lg p-4 flex flex-col items-center">
+                            <img src="https://placeholder-image-service.onrender.com/image/80x80?prompt=Selo verde de 20 pontos com símbolo de lâmpada&id=selo-20-detail&customer_id=cus_T7HjBuJDFG4bgC" alt="Selo de 20 pontos - Iniciante Inovador" class="h-16 w-16 mb-2">
+                            <h3 class="font-medium text-center">Selo de 20 pontos</h3>
+                            <p class="text-sm text-gray-600 text-center mt-1">Iniciante Inovador</p>
+                            <p class="text-xs text-gray-500 text-center mt-2">Para ideias iniciais que inspiram o time.</p>
+                        </div>
+                        
+                        <div class="border border-[var(--verde-claro)] rounded-lg p-4 flex flex-col items-center">
+                            <img src="https://placeholder-image-service.onrender.com/image/80x80?prompt=Selo verde de 35 pontos com símbolo de troféu&id=selo-35-detail&customer_id=cus_T7HjBuJDFG4bgC" alt="Selo de 35 pontos - Aprendiz Destaque" class="h-16 w-16 mb-2">
+                            <h3 class="font-medium text-center">Selo de 35 pontos</h3>
+                            <p class="text-sm text-gray-600 text-center mt-1">Aprendiz Destaque</p>
+                            <p class="text-xs text-gray-500 text-center mt-2">Reconhecimento por soluções em andamento que impactam o setor.</p>
+                        </div>
+                        
+                        <div class="border border-[var(--verde-claro)] rounded-lg p-4 flex flex-col items-center">
+                            <img src="https://placeholder-image-service.onrender.com/image/80x80?prompt=Selo verde de 50 pontos com símbolo de estrela&id=selo-50-detail&customer_id=cus_T7HjBuJDFG4bgC" alt="Selo de 50 pontos - Mestre das Ideias" class="h-16 w-16 mb-2">
+                            <h3 class="font-medium text-center">Selo de 50 pontos</h3>
+                            <p class="text-sm text-gray-600 text-center mt-1">Mestre das Ideias</p>
+                            <p class="text-xs text-gray-500 text-center mt-2">Para conquistas concluídas com resultados mensuráveis na Intelbras.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h3 class="font-medium text-[var(--verde-escuro)] mb-2">Como ganhar pontos:</h3>
+                        <ul class="text-sm space-y-1">
+                            <li class="flex items-start">
+                                <span class="text-[var(--verde-escuro)] mr-2">•</span>
+                                <span>5 pontos por cada ideia publicada</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[var(--verde-escuro)] mr-2">•</span>
+                                <span>2 pontos por cada like recebido</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[var(--verde-escuro)] mr-2">•</span>
+                                <span>3 pontos por cada comentário recebido</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[var(--verde-escuro)] mr-2">•</span>
+                                <span>10 pontos por ideia implementada</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[var(--verde-escuro)] text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-medium mb-4">Plataforma de Inovação</h3>
+                    <p class="text-sm">Intelbras - Desenvolvendo talentos e impulsionando ideias.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-medium mb-4">Recursos</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:underline">Biblioteca de Materiais</a></li>
+                        <li><a href="#" class="hover:underline">Tutoriais</a></li>
+                        <li><a href="#" class="hover:underline">Políticas de Uso</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-medium mb-4">Suporte</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:underline">Central de Ajuda</a></li>
+                        <li><a href="#" class="hover:underline">Contato TI</a></li>
+                        <li><a href="#" class="hover:underline">Feedback da Plataforma</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-[var(--verde-claro)] mt-8 pt-6 text-center text-sm">
+                <p>© 2023 Intelbras. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Função para alternar entre abas (simplificado para demonstração)
+        function changeTab(tabName) {
+            console.log('Mudando para a aba:', tabName);
+            // Aqui iria a lógica para carregar o conteúdo da aba selecionada
+            alert(`Funcionalidade da aba ${tabName} será implementada em uma versão completa!`);
+        }
+        
+        // Função para mostrar/ocultar opções de acessibilidade
+        function toggleAccessibility() {
+            const options = document.getElementById('accessibility-options');
+            options.classList.toggle('hidden');
+        }
+        
+        // Simulação de interações (para demonstração)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Adicionar eventos de like
+            const likeButtons = document.querySelectorAll('button:has(svg[stroke="currentColor"])');
+            likeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.querySelector('svg').getAttribute('d').includes('M14 10h4.764a2')) {
+                        this.classList.toggle('text-[var(--verde-escuro)]');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
